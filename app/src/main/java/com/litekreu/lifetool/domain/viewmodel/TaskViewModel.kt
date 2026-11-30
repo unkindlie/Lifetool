@@ -33,4 +33,9 @@ class TaskViewModel @Inject constructor(
             taskRepo.insertTask(title)
         }
     }
+    fun toggleCompletedState(id: Int) {
+        CoroutineScope(Dispatchers.IO).launch {
+            taskRepo.toggleCompletedState(id)
+        }
+    }
 }

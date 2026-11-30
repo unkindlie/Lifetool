@@ -9,4 +9,6 @@ interface TaskRepository {
     fun getTaskById(id: Int): Flow<TaskEntity?>
 
     fun insertTask(title: String)
+
+    fun toggleCompletedState(id: Int)
 }

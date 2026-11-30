@@ -9,6 +9,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
+    id("androidx.room") version "2.8.5"
 }
 
 android {
@@ -52,6 +53,10 @@ android {
             jvmTarget = JvmTarget.JVM_11
         }
     }
+
+    room {
+        schemaDirectory("$projectDir/schemas")
+    }
 }
 
 dependencies {
@@ -69,7 +74,7 @@ dependencies {
     implementation(libs.material.icons.extended)
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
-    implementation("androidx.hilt:hilt-lifecycle-viewmodel-compose:1.3.0")
+    implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
 
     annotationProcessor(libs.room.compiler)
 

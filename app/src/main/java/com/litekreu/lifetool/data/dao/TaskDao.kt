@@ -15,4 +15,9 @@ interface TaskDao {
 
     @Query("INSERT INTO tasks(title) VALUES (:title)")
     fun insertTask(title: String)
+
+    @Query("UPDATE tasks " +
+            "SET is_completed = CASE WHEN is_completed = 1 THEN 0 ELSE 1 END " +
+            "WHERE id = :id")
+    fun toggleCompletedState(id: Int)
 }

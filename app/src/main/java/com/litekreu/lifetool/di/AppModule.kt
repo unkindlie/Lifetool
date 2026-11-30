@@ -26,7 +26,6 @@ object AppModule {
             LifetoolDatabase::class.java,
             "lifetool_db"
         )
-            .fallbackToDestructiveMigration(false)
             .build()
     }
 

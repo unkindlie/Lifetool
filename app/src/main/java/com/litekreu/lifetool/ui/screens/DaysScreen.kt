@@ -29,7 +29,7 @@ import androidx.navigation.NavController
 import com.litekreu.lifetool.R
 import com.litekreu.lifetool.domain.viewmodel.TaskViewModel
 import com.litekreu.lifetool.navigation.Routes
-import com.litekreu.lifetool.ui.components.TaskItem
+import com.litekreu.lifetool.ui.components.tasks.TaskItem
 import com.litekreu.lifetool.ui.components.days.TaskCreationSheet
 
 @Composable
@@ -79,7 +79,8 @@ fun DaysScreen(
                 items(state.tasks) { task ->
                     TaskItem(
                         task = task,
-                        onClick = { navController.navigate(Routes.DayDetailed(task.id)) }
+                        onClick = { navController.navigate(Routes.DayDetailed(task.id)) },
+                        onToggle = { taskViewModel.toggleCompletedState(task.id) }
                     )
                 }
             }
