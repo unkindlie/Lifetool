@@ -15,7 +15,9 @@ plugins {
 android {
     namespace = "com.litekreu.lifetool"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 1
+        }
     }
 
     defaultConfig {
@@ -75,6 +77,7 @@ dependencies {
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
+    implementation(libs.kotlinx.datetime)
 
     annotationProcessor(libs.room.compiler)
 

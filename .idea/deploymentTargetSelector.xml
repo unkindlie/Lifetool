@@ -26,7 +26,7 @@
       </SelectionState>
       <SelectionState runConfigName="main">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2026-11-30T10:36:51.196144281Z">
+        <DropdownSelection timestamp="2026-12-01T16:52:11.816016185Z">
           <Target type="DEFAULT_BOOT">
             <handle>
               <DeviceId pluginId="LocalEmulator" identifier="path=/home/tanner/.android/avd/Pixel_8_Pro.avd" />

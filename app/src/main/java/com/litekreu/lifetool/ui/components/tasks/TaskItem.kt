@@ -27,7 +27,7 @@ fun TaskItem(
     onToggle: (Boolean) -> Unit
 ) {
     Surface(
-        color = MaterialTheme.colorScheme.tertiaryContainer,
+        color = MaterialTheme.colorScheme.primaryContainer,
         onClick = onClick,
         modifier = Modifier.fillMaxWidth()
             .clip(shape = RoundedCornerShape(12.dp)),
