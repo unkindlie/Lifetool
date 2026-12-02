@@ -1,4 +1,4 @@
-package com.litekreu.lifetool.helpers
+package com.litekreu.lifetool.helpers.date
 
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.DayOfWeek

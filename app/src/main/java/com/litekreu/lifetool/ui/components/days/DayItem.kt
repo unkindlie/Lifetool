@@ -15,9 +15,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.litekreu.lifetool.helpers.localization.getLocalizedMonths
+import com.litekreu.lifetool.helpers.localization.getLocalizedWeekDays
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.toJavaDayOfWeek
 
 @Composable
 fun DayItem(
@@ -48,11 +49,11 @@ fun DayItem(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    text = "${day.dayOfWeek.toJavaDayOfWeek()}",
+                    text = getLocalizedWeekDays(day.dayOfWeek),
                     fontWeight = FontWeight.Medium,
                     style = MaterialTheme.typography.titleLarge
                 )
-                Text(text = "${day.month} ${day.day} ")
+                Text(text = "${getLocalizedMonths(day.month)}, ${day.day} ")
             }
             Text(
                 text = "0\\0",

@@ -10,17 +10,16 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.litekreu.lifetool.R
-import com.litekreu.lifetool.helpers.getCurrentWeekDays
+import com.litekreu.lifetool.helpers.date.getCurrentWeekDays
 import com.litekreu.lifetool.navigation.Routes
+import com.litekreu.lifetool.ui.components.common.AppTopBar
 import com.litekreu.lifetool.ui.components.days.DayItem
 
 @Composable
@@ -32,13 +31,9 @@ fun DaysScreen(
 
     Scaffold(
         topBar = {
-            Text(
-                text = stringResource(R.string.days_title),
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Medium
-            )
+            AppTopBar(title = stringResource(R.string.days_title))
         },
-        modifier = modifier.padding(horizontal = 18.dp),
+        modifier = modifier.padding(horizontal = 18.dp)
     ) { padding ->
         Surface(
             color = MaterialTheme.colorScheme.surfaceContainer,

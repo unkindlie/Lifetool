@@ -18,7 +18,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.litekreu.lifetool.navigation.AppBottomNavBar
+import com.litekreu.lifetool.ui.components.common.AppBottomNavBar
 import com.litekreu.lifetool.navigation.Routes
 import com.litekreu.lifetool.ui.screens.DayDetailedScreen
 import com.litekreu.lifetool.ui.screens.DayTasksScreen
@@ -61,16 +61,16 @@ class MainActivity : ComponentActivity() {
 fun MainScreen(navController: NavHostController, modifier: Modifier = Modifier) {
     NavHost(navController = navController, startDestination = Routes.Days) {
         composable<Routes.Days> {
-            DaysScreen(modifier = modifier, navController = navController)
+            DaysScreen(modifier, navController)
         }
         composable<Routes.DayTasks> {
-            DayTasksScreen(modifier = modifier, navController = navController)
+            DayTasksScreen(modifier, navController)
         }
         composable<Routes.DayDetailed> {
-            DayDetailedScreen(modifier = modifier)
+            DayDetailedScreen(modifier)
         }
         composable<Routes.Saved> {
-            SavedScreen(modifier = modifier)
+            SavedScreen(modifier)
         }
     }
 }

@@ -14,29 +14,26 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
-import com.litekreu.lifetool.R
 import com.litekreu.lifetool.domain.viewmodel.TaskViewModel
 import com.litekreu.lifetool.navigation.Routes
+import com.litekreu.lifetool.ui.components.common.AppTopBar
 import com.litekreu.lifetool.ui.components.days.TaskCreationSheet
 import com.litekreu.lifetool.ui.components.tasks.TaskItem
 
 @Composable
 fun DayTasksScreen(
-    navController: NavController,
     modifier: Modifier = Modifier,
+    navController: NavController,
     taskViewModel: TaskViewModel = hiltViewModel<TaskViewModel>(),
 ) {
     val state by taskViewModel.state.collectAsStateWithLifecycle()
@@ -44,10 +41,9 @@ fun DayTasksScreen(
 
     Scaffold(
         topBar = {
-            Text(
-                text = stringResource(R.string.days_title),
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Medium
+            AppTopBar(
+                title = "Day tasks",
+                onBack = { navController.popBackStack() }
             )
         },
         floatingActionButton = {

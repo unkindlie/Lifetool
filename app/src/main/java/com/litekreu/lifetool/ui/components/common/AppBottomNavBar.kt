@@ -1,4 +1,4 @@
-package com.litekreu.lifetool.navigation
+package com.litekreu.lifetool.ui.components.common
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
@@ -14,6 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.litekreu.lifetool.R
+import com.litekreu.lifetool.navigation.Routes
 
 enum class NavRoutes {
     Days,
@@ -27,7 +28,7 @@ data class NavigationItem(
 )
 
 val NavigationItems = listOf(
-    NavigationItem( R.string.days_bottom_bar, Icons.Default.DateRange, NavRoutes.Days),
+    NavigationItem(R.string.days_bottom_bar, Icons.Default.DateRange, NavRoutes.Days),
     NavigationItem(R.string.saved_bottom_bar, Icons.Default.Bookmark, NavRoutes.Saved)
 )
 
