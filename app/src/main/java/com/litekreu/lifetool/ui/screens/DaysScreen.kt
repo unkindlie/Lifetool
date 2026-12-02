@@ -48,7 +48,7 @@ fun DaysScreen(
                 items(weekDays) { weekDay ->
                     DayItem(
                         day = weekDay,
-                        onClick = { navController.navigate(Routes.DayTasks) }
+                        onClick = { navController.navigate(Routes.DayTasks(weekDay.toString())) }
                     )
                 }
             }

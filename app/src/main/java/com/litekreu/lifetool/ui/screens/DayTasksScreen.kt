@@ -1,6 +1,7 @@
 package com.litekreu.lifetool.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -14,18 +15,22 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
+import com.litekreu.lifetool.data.dto.tasks.TaskCreateDto
 import com.litekreu.lifetool.domain.viewmodel.TaskViewModel
 import com.litekreu.lifetool.navigation.Routes
+import com.litekreu.lifetool.ui.common.LoadingWrapper
 import com.litekreu.lifetool.ui.components.common.AppTopBar
 import com.litekreu.lifetool.ui.components.days.TaskCreationSheet
 import com.litekreu.lifetool.ui.components.tasks.TaskItem
@@ -47,10 +52,12 @@ fun DayTasksScreen(
             )
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = {
-                showSheet = true
-            }) {
-                Icon(imageVector = Icons.Default.Add, contentDescription = "Add")
+            if (!state.isLoading) {
+                FloatingActionButton(onClick = {
+                    showSheet = true
+                }) {
+                    Icon(imageVector = Icons.Default.Add, contentDescription = "Add")
+                }
             }
         },
         modifier = modifier.padding(horizontal = 18.dp)
@@ -58,7 +65,12 @@ fun DayTasksScreen(
         if (showSheet) {
             TaskCreationSheet(
                 onCreate = { title ->
-                    taskViewModel.addTask(title)
+                    taskViewModel.addTask(
+                        TaskCreateDto(
+                            title = title,
+                            createdAt = state.day
+                        )
+                    )
                 },
                 onDismiss = { showSheet = false }
             )
@@ -68,18 +80,36 @@ fun DayTasksScreen(
             color = MaterialTheme.colorScheme.surfaceContainer,
             modifier = Modifier.fillMaxSize(),
         ) {
-            LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.padding(
-                    padding.plus(other = PaddingValues(top = 12.dp))
-                )
+            LoadingWrapper(
+                isLoading = state.isLoading,
+                error = state.error
             ) {
-                items(state.tasks) { task ->
-                    TaskItem(
-                        task = task,
-                        onClick = { navController.navigate(Routes.DayDetailed(task.id)) },
-                        onToggle = { taskViewModel.toggleCompletedState(task.id) }
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.padding(
+                        padding.plus(other = PaddingValues(top = 12.dp))
                     )
+                ) {
+                    if (state.tasks.isEmpty()) {
+                        item {
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier = Modifier.fillParentMaxSize()
+                            ) {
+                                Text(
+                                    text = "No available tasks",
+                                    style = MaterialTheme.typography.headlineMedium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                        }
+                    } else items(state.tasks) { task ->
+                        TaskItem(
+                            task = task,
+                            onClick = { navController.navigate(Routes.DayDetailed(task.id)) },
+                            onToggle = { taskViewModel.toggleCompletedState(task.id) }
+                        )
+                    }
                 }
             }
         }
