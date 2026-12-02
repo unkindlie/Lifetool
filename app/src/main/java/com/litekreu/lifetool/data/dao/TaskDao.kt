@@ -2,6 +2,7 @@ package com.litekreu.lifetool.data.dao
 
 import androidx.room.Dao
 import androidx.room.Query
+import com.litekreu.lifetool.data.dto.tasks.TaskDailyStatsDto
 import com.litekreu.lifetool.data.entities.TaskEntity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.datetime.LocalDate
@@ -16,6 +17,12 @@ interface TaskDao {
 
     @Query("SELECT * FROM tasks WHERE id = :id")
     fun getTaskById(id: Int): Flow<TaskEntity?>
+
+    @Query("SELECT COUNT(*) AS \"all_count\", " +
+            "SUM(CASE WHEN is_completed = 1 THEN 1 ELSE 0 END) AS \"completed_count\", " +
+            "created_at AS day FROM tasks WHERE created_at IN (:dates) " +
+            "GROUP BY created_at")
+    fun getDailyTaskStats(dates: List<String>): Flow<List<TaskDailyStatsDto>>
 
     @Query("INSERT INTO tasks(title, created_at) VALUES (:title, :createdAt)")
     fun insertTask(title: String, createdAt: LocalDate)

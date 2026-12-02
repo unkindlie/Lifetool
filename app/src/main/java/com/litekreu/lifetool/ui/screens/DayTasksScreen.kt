@@ -32,6 +32,7 @@ import com.litekreu.lifetool.domain.viewmodel.TaskViewModel
 import com.litekreu.lifetool.navigation.Routes
 import com.litekreu.lifetool.ui.common.LoadingWrapper
 import com.litekreu.lifetool.ui.components.common.AppTopBar
+import com.litekreu.lifetool.ui.components.days.CurrentDayInfo
 import com.litekreu.lifetool.ui.components.days.TaskCreationSheet
 import com.litekreu.lifetool.ui.components.tasks.TaskItem
 
@@ -84,17 +85,21 @@ fun DayTasksScreen(
                 isLoading = state.isLoading,
                 error = state.error
             ) {
+                // TODO: fix the proper centering with heights
                 LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.padding(
                         padding.plus(other = PaddingValues(top = 12.dp))
                     )
                 ) {
+                    item {
+                        CurrentDayInfo(date = state.day)
+                    }
                     if (state.tasks.isEmpty()) {
                         item {
                             Box(
                                 contentAlignment = Alignment.Center,
-                                modifier = Modifier.fillParentMaxSize()
+                                modifier = Modifier.fillMaxSize()
                             ) {
                                 Text(
                                     text = "No available tasks",
